@@ -1,0 +1,76 @@
+    <div id="login-modal"
+      style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);align-items:center;justify-content:center;">
+      <div
+        style="background:var(--bg1);border:1px solid var(--line2);border-radius:20px;padding:40px 36px;width:100%;max-width:400px;box-shadow:var(--shadow);position:relative;animation:pagein .25s ease;">
+        <button onclick="closeLogin()"
+          style="position:absolute;top:16px;right:16px;background:var(--bg2);border:1px solid var(--line2);border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px;color:var(--txt2);display:flex;align-items:center;justify-content:center;">✕</button>
+        <div style="text-align:center;margin-bottom:28px;">
+          <div
+            style="width:52px;height:52px;border-radius:14px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 14px;">
+            🔑</div>
+          <h2 style="font-size:22px;font-weight:800;letter-spacing:-.5px;margin-bottom:6px;" id="modal-title">Welcome
+            back</h2>
+          <p style="font-size:13px;color:var(--txt2);" id="modal-sub">Sign in to your PixelForge account</p>
+        </div>
+
+        <!-- Login Form -->
+        <div id="form-login">
+          <div style="margin-bottom:14px;">
+            <label
+              style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--txt3);display:block;margin-bottom:7px;">Email</label>
+            <input type="email" id="l-email" placeholder="you@example.com"
+              style="width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);color:var(--txt);font-family:'Bricolage Grotesque',sans-serif;font-size:14px;outline:none;transition:border .18s;"
+              onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--line2)'" />
+          </div>
+          <div style="margin-bottom:20px;">
+            <label
+              style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--txt3);display:block;margin-bottom:7px;">Password</label>
+            <input type="password" id="l-pass" placeholder="••••••••"
+              style="width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);color:var(--txt);font-family:'Bricolage Grotesque',sans-serif;font-size:14px;outline:none;transition:border .18s;"
+              onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--line2)'" />
+          </div>
+          <div id="l-err"
+            style="display:none;color:var(--red);font-size:12px;font-weight:600;margin-bottom:12px;padding:9px 12px;background:var(--red-bg);border:1px solid var(--red-bd);border-radius:8px;">
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;"
+            onclick="doLogin()">Sign In</button>
+          <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--txt2);">Don't have an account? <span
+              style="color:var(--accent);cursor:pointer;font-weight:600;" onclick="switchForm('signup')">Sign up</span>
+          </p>
+        </div>
+
+        <!-- Signup Form -->
+        <div id="form-signup" style="display:none;">
+          <div style="margin-bottom:14px;">
+            <label
+              style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--txt3);display:block;margin-bottom:7px;">Full
+              Name</label>
+            <input type="text" id="s-name" placeholder="John Doe"
+              style="width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);color:var(--txt);font-family:'Bricolage Grotesque',sans-serif;font-size:14px;outline:none;transition:border .18s;"
+              onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--line2)'" />
+          </div>
+          <div style="margin-bottom:14px;">
+            <label
+              style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--txt3);display:block;margin-bottom:7px;">Email</label>
+            <input type="email" id="s-email" placeholder="you@example.com"
+              style="width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);color:var(--txt);font-family:'Bricolage Grotesque',sans-serif;font-size:14px;outline:none;transition:border .18s;"
+              onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--line2)'" />
+          </div>
+          <div style="margin-bottom:20px;">
+            <label
+              style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--txt3);display:block;margin-bottom:7px;">Password</label>
+            <input type="password" id="s-pass" placeholder="Min. 6 characters"
+              style="width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);color:var(--txt);font-family:'Bricolage Grotesque',sans-serif;font-size:14px;outline:none;transition:border .18s;"
+              onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--line2)'" />
+          </div>
+          <div id="s-err"
+            style="display:none;color:var(--red);font-size:12px;font-weight:600;margin-bottom:12px;padding:9px 12px;background:var(--red-bg);border:1px solid var(--red-bd);border-radius:8px;">
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;"
+            onclick="doSignup()">Create Account</button>
+          <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--txt2);">Already have an account? <span
+              style="color:var(--accent);cursor:pointer;font-weight:600;" onclick="switchForm('login')">Sign in</span>
+          </p>
+        </div>
+      </div>
+    </div>

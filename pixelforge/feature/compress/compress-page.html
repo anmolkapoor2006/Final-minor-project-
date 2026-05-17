@@ -1,0 +1,160 @@
+      <section id="page-compress" class="page active">
+
+        <!-- Hero -->
+        <div class="hero">
+          <div>
+            <div class="live-badge">
+              <div class="live-dot"></div> Intelligent Compression Engine
+            </div>
+            <h1>Compress images<br>at <span class="hi">blazing speed.</span></h1>
+            <p class="hero-desc">Reduce file sizes by up to 90% using the browser Canvas API — zero uploads, zero
+              servers, 100% private processing on your device.</p>
+            <div class="stat-strip">
+              <div class="stat-item">
+                <div class="stat-val">90%</div>
+                <div class="stat-lbl">Max Reduction</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-val">∞</div>
+                <div class="stat-lbl">Batch Files</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-val">3</div>
+                <div class="stat-lbl">Formats Out</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-val">0ms</div>
+                <div class="stat-lbl">Upload Delay</div>
+              </div>
+            </div>
+          </div>
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="fi-icon" style="background:var(--accent-bg);border:1px solid var(--accent-bd)">⚡</div>
+              <div class="fi-body">
+                <div class="fi-name">WebP / JPEG / PNG Output</div>
+                <div class="fi-desc">Choose your format, control quality &amp; max width</div>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="fi-icon" style="background:var(--green-bg);border:1px solid var(--green-bd)">📦</div>
+              <div class="fi-body">
+                <div class="fi-name">Batch + ZIP Download</div>
+                <div class="fi-desc">Process unlimited images, download all at once</div>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="fi-icon" style="background:rgba(155,114,240,.10);border:1px solid rgba(155,114,240,.22)">🔒
+              </div>
+              <div class="fi-body">
+                <div class="fi-name">100% Private</div>
+                <div class="fi-desc">Nothing ever leaves your browser</div>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="fi-icon" style="background:rgba(240,160,48,.10);border:1px solid rgba(240,160,48,.22)">🎨
+              </div>
+              <div class="fi-body">
+                <div class="fi-name">Image Editor Built-in</div>
+                <div class="fi-desc">Filters, transforms, resize — all in one place</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upload Zone -->
+        <label class="upload-zone" id="drop-zone">
+          <input type="file" id="file-input" accept="image/*" multiple />
+          <div class="uz-icon">📂</div>
+          <div class="uz-title">Drop your images here</div>
+          <div class="uz-sub">or <b>click to browse files</b> — multiple images supported</div>
+          <div class="format-row">
+            <span class="fmt-chip">JPG</span><span class="fmt-chip">PNG</span>
+            <span class="fmt-chip">WebP</span><span class="fmt-chip">GIF</span>
+            <span class="fmt-chip">BMP</span><span class="fmt-chip">SVG</span>
+          </div>
+        </label>
+
+        <!-- Settings -->
+        <div class="settings-bar">
+          <div class="sg">
+            <div class="sg-label">Quality <span class="val" id="q-lbl">80%</span></div>
+            <input type="range" id="q-sl" min="1" max="100" value="80" oninput="syncCtrl()" />
+          </div>
+          <div class="sg">
+            <div class="sg-label">Max Width <span class="val" id="w-lbl">1920px</span></div>
+            <input type="range" id="w-sl" min="100" max="4000" step="50" value="1920" oninput="syncCtrl()" />
+          </div>
+          <div class="sg">
+            <div class="sg-label">Output Format</div>
+            <select id="fmt-sel">
+              <option value="webp">WebP — Best compression</option>
+              <option value="jpeg">JPEG — Universal</option>
+              <option value="png">PNG — Lossless</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="compress-btn" disabled onclick="runCompress()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+            Compress All
+          </button>
+          <button class="btn btn-ghost" id="zip-btn" style="display:none" onclick="downloadZip()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            ZIP
+          </button>
+        </div>
+
+        <!-- File Table -->
+        <div id="table-section" style="display:none">
+          <div class="table-header-row">
+            <div>
+              <div class="table-title">Processing Queue</div>
+              <div class="table-sub" id="queue-sub">0 files</div>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="clearAll()">✕ Clear All</button>
+          </div>
+
+          <div class="file-table">
+            <div class="file-table-head">
+              <span>File</span><span>Original</span><span>Compressed</span><span>Saved</span><span
+                style="text-align:right">Action</span>
+            </div>
+            <div id="file-rows"></div>
+          </div>
+
+          <!-- Summary -->
+          <div id="summary-section" style="display:none">
+            <div class="summary-grid">
+              <div class="sc sc-blue">
+                <div class="sc-label">Files Done</div>
+                <div class="sc-val" id="s-cnt">0</div>
+                <div class="sc-sub">compressed successfully</div>
+              </div>
+              <div class="sc sc-green">
+                <div class="sc-label">Total Saved</div>
+                <div class="sc-val" id="s-saved">0 KB</div>
+                <div class="sc-sub">storage freed</div>
+              </div>
+              <div class="sc sc-orange">
+                <div class="sc-label">Avg Reduction</div>
+                <div class="sc-val" id="s-ratio">0%</div>
+                <div class="sc-sub">smaller file size</div>
+              </div>
+              <div class="sc sc-violet">
+                <div class="sc-label">Format Used</div>
+                <div class="sc-val" id="s-fmt">WEBP</div>
+                <div class="sc-sub">output encoding</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+              <button class="btn btn-success" onclick="downloadZip()">↓ Download All as ZIP</button>
+              <button class="btn btn-ghost" onclick="clearAll()">Clear &amp; Start Over</button>
+            </div>
+          </div>
+        </div>
+      </section>

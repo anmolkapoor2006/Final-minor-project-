@@ -1,0 +1,62 @@
+      <section id="page-photos" class="page">
+        <!-- Header -->
+        <div
+          style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+          <div>
+            <h2 style="font-size:22px;font-weight:800;letter-spacing:-.5px">My Photos</h2>
+            <p style="font-size:13px;color:var(--txt2);margin-top:3px" id="photos-sub">Your saved images &amp; upload
+              history</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-ghost btn-sm" onclick="clearAllPhotos()" id="clear-photos-btn"
+              style="display:none">🗑 Clear Saved</button>
+            <button class="btn btn-ghost btn-sm" onclick="clearUploadHistory()" id="clear-history-btn"
+              style="display:none">🗑 Clear History</button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div
+          style="display:flex;gap:0;background:var(--bg2);border:1px solid var(--line2);border-radius:50px;padding:4px;width:fit-content;margin-bottom:24px;">
+          <button id="tab-saved" onclick="switchTab('saved')"
+            style="font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:600;padding:7px 22px;border-radius:50px;border:none;cursor:pointer;background:var(--accent);color:#fff;transition:all .18s;">🖼
+            Saved Photos</button>
+          <button id="tab-history" onclick="switchTab('history')"
+            style="font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:600;padding:7px 22px;border-radius:50px;border:none;cursor:pointer;background:transparent;color:var(--txt2);transition:all .18s;">📋
+            Upload History</button>
+        </div>
+
+        <!-- Saved Photos Panel -->
+        <div id="panel-saved">
+          <div id="photos-empty"
+            style="text-align:center;padding:72px 24px;background:var(--bg1);border:1px solid var(--line);border-radius:16px;">
+            <div style="font-size:48px;margin-bottom:16px">🖼</div>
+            <div style="font-size:17px;font-weight:700;color:var(--txt2);margin-bottom:8px">No photos saved yet</div>
+            <div style="font-size:13px;color:var(--txt3)">Compress or edit images — they'll be saved here automatically
+            </div>
+          </div>
+          <div id="photos-grid"
+            style="display:none;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;"></div>
+        </div>
+
+        <!-- Upload History Panel -->
+        <div id="panel-history" style="display:none;">
+          <div id="history-empty"
+            style="text-align:center;padding:72px 24px;background:var(--bg1);border:1px solid var(--line);border-radius:16px;">
+            <div style="font-size:48px;margin-bottom:16px">📋</div>
+            <div style="font-size:17px;font-weight:700;color:var(--txt2);margin-bottom:8px">No upload history yet</div>
+            <div style="font-size:13px;color:var(--txt3)">Every image you upload will be logged here with full details
+            </div>
+          </div>
+          <div id="history-table"
+            style="display:none;background:var(--bg1);border:1px solid var(--line);border-radius:14px;overflow:hidden;">
+            <div
+              style="display:grid;grid-template-columns:minmax(0,2fr) 90px 100px 110px 120px;gap:8px;padding:11px 22px;border-bottom:1px solid var(--line);background:var(--bg2);font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--txt3);">
+              <span>File</span><span style="text-align:right">Size</span><span
+                style="text-align:right">Dimensions</span><span style="text-align:right">Type</span><span
+                style="text-align:right">Date &amp; Time</span>
+            </div>
+            <div id="history-rows"></div>
+          </div>
+        </div>
+      </section>

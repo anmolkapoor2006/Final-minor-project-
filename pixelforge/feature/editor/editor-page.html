@@ -1,0 +1,157 @@
+      <section id="page-editor" class="page">
+
+        <div
+          style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px">
+          <div>
+            <h2 style="font-size:22px;font-weight:800;letter-spacing:-.5px">Image Editor</h2>
+            <p style="font-size:13px;color:var(--txt2);margin-top:3px">Adjust, filter, transform and export — all in
+              your browser</p>
+          </div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap">
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer">
+              <input type="file" accept="image/*" style="display:none" onchange="edLoad(this)" />
+              📁 Open Image
+            </label>
+            <button class="btn btn-ghost btn-sm" id="ed-reset-btn" disabled onclick="edReset()">↺ Reset</button>
+            <button class="btn btn-primary btn-sm" id="ed-save-btn" disabled onclick="edSave()">↓ Save Image</button>
+          </div>
+        </div>
+
+        <div class="editor-grid">
+          <!-- LEFT PANELS -->
+          <div style="display:flex;flex-direction:column;gap:12px">
+
+            <!-- Adjustments -->
+            <div class="panel">
+              <div class="panel-head">
+                <div class="ph-dot" style="background:var(--accent-bg);color:var(--accent)">☀</div>
+                Adjustments
+              </div>
+              <div class="panel-body">
+                <div class="sl-row">
+                  <div class="sl-head"><span class="sl-name">Brightness</span><span class="sl-cur" id="lv-br">100</span>
+                  </div>
+                  <input type="range" min="0" max="200" value="100" id="sl-br" oninput="edDraw()" />
+                </div>
+                <div class="sl-row">
+                  <div class="sl-head"><span class="sl-name">Contrast</span><span class="sl-cur" id="lv-co">100</span>
+                  </div>
+                  <input type="range" min="0" max="200" value="100" id="sl-co" oninput="edDraw()" />
+                </div>
+                <div class="sl-row">
+                  <div class="sl-head"><span class="sl-name">Saturation</span><span class="sl-cur" id="lv-sa">100</span>
+                  </div>
+                  <input type="range" min="0" max="300" value="100" id="sl-sa" oninput="edDraw()" />
+                </div>
+                <div class="sep"></div>
+                <div class="sl-row">
+                  <div class="sl-head"><span class="sl-name">Hue Rotate</span><span class="sl-cur" id="lv-hu">0°</span>
+                  </div>
+                  <input type="range" min="-180" max="180" value="0" id="sl-hu" oninput="edDraw()" />
+                </div>
+                <div class="sl-row">
+                  <div class="sl-head"><span class="sl-name">Blur</span><span class="sl-cur" id="lv-bl">0px</span></div>
+                  <input type="range" min="0" max="20" step="0.5" value="0" id="sl-bl" oninput="edDraw()" />
+                </div>
+                <div class="sl-row">
+                  <div class="sl-head"><span class="sl-name">Sharpen</span><span class="sl-cur" id="lv-sh">0</span>
+                  </div>
+                  <input type="range" min="0" max="10" step="0.5" value="0" id="sl-sh" oninput="edDraw()" />
+                </div>
+                <div class="sl-row">
+                  <div class="sl-head"><span class="sl-name">Opacity</span><span class="sl-cur" id="lv-op">100%</span>
+                  </div>
+                  <input type="range" min="10" max="100" value="100" id="sl-op" oninput="edDraw()" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="panel">
+              <div class="panel-head">
+                <div class="ph-dot" style="background:rgba(155,114,240,.12);color:var(--violet)">✦</div>
+                Filter Presets
+              </div>
+              <div class="panel-body" style="padding-top:14px;padding-bottom:14px">
+                <div class="preset-grid">
+                  <button class="preset-btn active" onclick="applyPreset('none',this)">Original</button>
+                  <button class="preset-btn" onclick="applyPreset('grayscale',this)">Grayscale</button>
+                  <button class="preset-btn" onclick="applyPreset('sepia',this)">Sepia</button>
+                  <button class="preset-btn" onclick="applyPreset('vivid',this)">Vivid</button>
+                  <button class="preset-btn" onclick="applyPreset('cool',this)">Cool</button>
+                  <button class="preset-btn" onclick="applyPreset('warm',this)">Warm</button>
+                  <button class="preset-btn" onclick="applyPreset('fade',this)">Fade</button>
+                  <button class="preset-btn" onclick="applyPreset('dramatic',this)">Dramatic</button>
+                  <button class="preset-btn" onclick="applyPreset('noir',this)">Noir</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Transform -->
+            <div class="panel">
+              <div class="panel-head">
+                <div class="ph-dot" style="background:var(--green-bg);color:var(--green)">↔</div>
+                Transform &amp; Resize
+              </div>
+              <div class="panel-body">
+                <div class="tf-grid">
+                  <button class="btn btn-ghost btn-sm" onclick="edRotate(-90)">↺ Rotate L</button>
+                  <button class="btn btn-ghost btn-sm" onclick="edRotate(90)">↻ Rotate R</button>
+                  <button class="btn btn-ghost btn-sm" onclick="edFlip('h')">⇆ Flip H</button>
+                  <button class="btn btn-ghost btn-sm" onclick="edFlip('v')">⇅ Flip V</button>
+                </div>
+                <div class="sep"></div>
+                <div
+                  style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--txt3);margin-bottom:8px">
+                  Resize</div>
+                <div class="resize-row">
+                  <input type="number" id="rw" placeholder="W" min="1" oninput="syncResize('w')" />
+                  <div class="lock-btn on" id="lock-btn" onclick="toggleLock()" title="Lock aspect ratio">🔗</div>
+                  <input type="number" id="rh" placeholder="H" min="1" oninput="syncResize('h')" />
+                </div>
+                <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px" onclick="doResize()">Apply
+                  Resize</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CANVAS -->
+          <div class="canvas-col">
+            <div class="canvas-toolbar">
+              <button class="btn btn-ghost btn-xs" onclick="zoom(1.25)">＋ In</button>
+              <button class="btn btn-ghost btn-xs" onclick="zoom(0.8)">－ Out</button>
+              <button class="btn btn-ghost btn-xs" onclick="zoom('fit')">⊡ Fit</button>
+              <div class="tv"></div>
+              <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--txt3)" id="zoom-lbl">100%</span>
+              <div style="flex:1"></div>
+              <label class="btn btn-ghost btn-xs" style="cursor:pointer">
+                <input type="file" accept="image/*" style="display:none" onchange="edLoad(this)" />
+                Open…
+              </label>
+              <button class="btn btn-primary btn-xs" onclick="edSave()" id="ed-save-btn2" disabled>↓ Save</button>
+            </div>
+
+            <div class="canvas-stage" id="canvas-stage">
+              <div class="canvas-empty" id="canvas-empty">
+                <div class="ce-icon">🖼</div>
+                <div class="ce-title">No image loaded</div>
+                <div class="ce-sub">Open an image to start editing</div>
+                <label class="btn btn-ghost btn-sm" style="cursor:pointer;margin-top:4px">
+                  <input type="file" accept="image/*" style="display:none" onchange="edLoad(this)" />
+                  📁 Browse Image
+                </label>
+              </div>
+              <canvas id="editor-canvas"></canvas>
+            </div>
+
+            <div class="canvas-footer" id="canvas-footer" style="display:none">
+              <div class="cf-item">W: <b id="ci-w">—</b></div>
+              <div class="cf-item">H: <b id="ci-h">—</b></div>
+              <div class="cf-item">Format: <b id="ci-fmt">—</b></div>
+              <div class="cf-item">Size: <b id="ci-sz">—</b></div>
+              <div style="flex:1"></div>
+              <button class="btn btn-primary btn-sm" onclick="edSave()">↓ Save Image</button>
+            </div>
+          </div>
+        </div>
+      </section>
